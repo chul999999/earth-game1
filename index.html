@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지구 기록 보관소 대탈출</title>
+<meta name="claude:search" content="중학교 역사 수업용 30분 모둠 협동 방탈출 게임. 4~6명이 화면 하나로 주사위를 굴려 기록 보관소의 방 8개를 돌며 진실 화해 위원회, 환경 운동, 세계화, 오늘날 세계의 과제, 국제 분쟁, 코로나19 문제를 교과서에서 찾아 푼다. 청록색 건물 단면도 보드판. Classroom escape room board game on contemporary world history in Korean.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#0f5563;--deep:#08343f;--cream:#fbf4e4;--ink:#12303a;--acc:#ff8a47;--accd:#c9581a;--line:#cdbf9f;--red:#b8391a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 'Noto Sans KR',sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,button,.jua{font-family:'Do Hyeon','Noto Sans KR',sans-serif;font-weight:400}
+p,li{margin:0}
+button{font-size:21px;min-height:48px;padding:8px 20px;border:0;border-radius:12px;background:var(--acc);color:var(--ink);box-shadow:0 4px 0 var(--accd);cursor:pointer;word-break:keep-all}
+button:active{transform:translateY(3px);box-shadow:none}
+button.b2{background:#fff;box-shadow:0 4px 0 var(--line)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:4px solid #ffd35c;outline-offset:2px}
+.card{background:var(--cream);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mid{justify-content:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px max(16px,3vw);color:var(--cream);max-width:1440px;margin:auto}
+header h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0;flex:1 1 280px}
+#clk{font-size:32px;background:var(--deep);border-radius:10px;padding:2px 14px;font-variant-numeric:tabular-nums}#clk.late{color:var(--acc)}
+#can{font-size:22px;display:flex;gap:8px;align-items:center}#can i{display:block;width:15px;height:26px;border-radius:4px;background:#ffd35c;border-top:5px solid #fff}
+main{max-width:1440px;margin:auto;padding:0 max(16px,3vw) 40px}
+#play{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:18px;align-items:start}
+@media(max-width:960px){#play{grid-template-columns:minmax(0,1fr)}}
+#board{display:block;width:100%;border-radius:18px}#pawns{transition:transform .3s ease-in-out}
+#side{display:grid;gap:14px}#side h2,#room h2{font-size:30px;line-height:1.15;margin:0 0 8px}
+.who{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;text-align:center}
+.who div{border-radius:12px;padding:6px 1px;font-size:16px;background:#fff;border:3px solid transparent;overflow-wrap:anywhere;line-height:1.15}
+.who svg{display:block;width:100%;height:54px}.who .on{border-color:var(--accd);background:#ffe3c9}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.names label{font-size:15px;font-weight:700}
+input,textarea{width:100%;font:700 17px/1.5 'Noto Sans KR',sans-serif;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+#die{width:80px;height:80px;border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--line);flex:none}
+#tiles{display:flex;gap:6px;flex-wrap:wrap}#tiles span{width:40px;height:44px;border-radius:8px;display:grid;place-items:center;font:26px 'Do Hyeon',sans-serif;background:var(--acc)}#tiles .no{background:none;border:2px dashed #b7a882}
+</style>
+<header><h1>지구 기록 보관소 대탈출</h1><div id="clk" class="jua" role="timer"></div><div id="can" class="jua" aria-live="polite"></div><button class="b2" id="again">처음부터</button></header>
+<main><div id="play"><svg id="board" viewBox="0 0 1100 850" role="img" aria-label="기록 보관소 보드판"></svg><div id="side" aria-live="polite"></div></div><section id="room" class="card" hidden></section></main>
+<style>
+#room{display:grid;gap:16px}
+#room .top{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}#room .top>div{flex:1 1 300px}
+.pp{display:inline-block;background:var(--bg);color:#fff;border-radius:8px;padding:2px 12px;font:20px/1.5 'Do Hyeon',sans-serif;margin-left:8px;vertical-align:middle}
+.lead{background:#ffe3c9;border-radius:10px;padding:8px 14px;font-weight:700}
+.scene{border-radius:14px;overflow:hidden}.scene svg{display:block;width:100%}
+.lock{display:flex;gap:clamp(5px,1.5vw,12px);justify-content:center}.lock>div{display:grid;gap:6px;justify-items:center;flex:0 1 84px;font:24px 'Do Hyeon',sans-serif}
+.lock b{font:44px/1 'Do Hyeon',sans-serif;background:var(--deep);color:#fff;width:100%;text-align:center;padding:12px 0;border-radius:10px}.lock button{width:100%;padding:0}
+.msg{text-align:center;font:23px 'Do Hyeon',sans-serif;min-height:34px;color:var(--red)}
+.hint{background:#fff;border-radius:12px;padding:12px 16px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:500px;width:100%;margin:auto}.g5 button{font-size:32px;min-height:64px;padding:0}.g5 .x{background:#e2d6ba;color:#a3946f;box-shadow:none;text-decoration:line-through}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+.clues{display:grid;gap:8px;padding:0;margin:0;list-style:none}.clues li{background:#fff;border-radius:10px;padding:8px 14px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tl button{font:700 16px/1.4 'Noto Sans KR',sans-serif;padding:10px;min-height:92px;background:#fff;box-shadow:0 4px 0 var(--line)}.tl button b{display:block;font:21px/1.25 'Do Hyeon',sans-serif;color:var(--red)}.tl .slot{background:#efe2c0;box-shadow:none;border:3px dashed #b99c62}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.mem button{min-height:104px;padding:8px;font:700 16px/1.35 'Noto Sans KR',sans-serif;background:var(--bg);color:#fff;box-shadow:0 4px 0 var(--deep)}.mem .up{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line)}.mem .ok{background:#cdebd8;color:var(--ink);opacity:1;box-shadow:none}.mem .q{font:40px 'Do Hyeon'}@media(max-width:600px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.mem button{font-size:14px;padding:5px}}
+.tog{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.tog button{font:700 16px/1.5 'Noto Sans KR',sans-serif;text-align:left;padding:12px 14px;min-height:96px;background:#fff;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:6px}.tog em{font:20px/1.2 'Do Hyeon',sans-serif;border-radius:7px;padding:3px 10px;background:#e7ddc6}.tog .a{background:#fff0a8}.tog .a em{background:#ffc93c}.tog .z{background:#c7d3dc}.tog .z em{background:#34505f;color:#fff}.tog .f{background:#ffd9cc}.tog .f em{background:var(--red);color:#fff}
+.pers{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:9px}.pers button{color:#fff;padding:10px 3px;box-shadow:0 5px 0 #0003;overflow-wrap:anywhere;font-size:clamp(15px,2.3vw,21px);line-height:1.2}.pers svg{display:block;width:64px;max-width:100%;height:64px;margin:0 auto 6px;background:var(--cream);border-radius:14px;padding:3px}
+.pers button[disabled]{opacity:.55}
+.task{display:grid;gap:8px}.task button{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;box-shadow:0 3px 0 var(--line);font-size:20px}.task div{background:#fff;border-radius:10px;padding:8px 14px}.task .on{background:var(--acc)}.vt{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.vt i{font-style:normal;color:#fff;border-radius:7px;padding:2px 8px;font-size:16px}.task b{color:var(--red);font:24px 'Do Hyeon'}.task .on b{color:var(--ink)}
+#dark{touch-action:none;cursor:none}
+.tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;min-height:74px;align-items:center}.tray div{background:#fff;border-radius:10px;padding:6px 14px;text-align:center;font-weight:700}.tray b{display:block;font:32px/1 'Do Hyeon';color:var(--red)}
+.sent{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.sent button{width:54px;padding:0;font-size:32px;min-height:60px}.sent .slot{background:#efe2c0;box-shadow:none;border:3px dashed #b99c62}.sent .gap{width:14px}
+#ov{position:fixed;inset:0;background:var(--deep);z-index:9;display:grid;place-items:center;padding:20px;overflow:auto}#ov .card{max-width:560px;text-align:center;display:grid;gap:16px;justify-items:center}#ov svg{width:100px;height:100px}#ov .big{font:29px/1.4 'Do Hyeon',sans-serif}
+</style>
+<div id="ov" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const COL=['#c4551c','#1f77a8','#8a4aa8','#2f7d4f','#b03060','#6b6212'];
+const jo=(w,a,b)=>{const l=w[w.length-1],c=l.charCodeAt()-0xAC00;return w+((c>=0&&c<11172?c%28:'013678'.includes(l))?a:b)};
+const person=(i,x=0,y=0,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="1" rx="18" ry="4" fill="#0004"/><path d="M-15 0v-20q0-14 15-14t15 14V0z" fill="${COL[i]}"/><path d="M3-34q12 1 12 14V0H5z" fill="#0002"/><path d="M-6-34h12l-6 12z" fill="#fff"/><circle cy="-45" r="13" fill="#f6cfa8"/><path d="M-14-46q-1-16 14-16t14 16z" fill="${COL[i]}"/><path d="M8-49h15q0 5-6 5H8z" fill="${COL[i]}"/><path d="M-14-46h28v-3h-28z" fill="#0003"/><circle cx="-4" cy="-41" r="1.800" fill="#222"/><circle cx="5" cy="-41" r="1.800" fill="#222"/><path d="M-3-36q3.500 3 7 0" stroke="#222" stroke-width="1.500" fill="none"/></g>`;
+const face=i=>`<svg viewBox="-28 -68 56 74" aria-hidden="true">${person(i)}</svg>`;
+
+/* 보드 칸: 4층, 층마다 방 2개 */
+const FL=f=>290+160*f,PATH=[{t:'start',x:200,y:118}],KN={c:['전지','#ffd35c'],q:['OX','#ff8a47'],m:['협동','#7fd0b0'],s:['정전','#9db7e8']},kinds='qmcqqsqm'.split(''),lad='qcq'.split('');
+for(let f=0;f<4;f++){const e=f%2==0;PATH.push({t:'room',n:f*2,x:e?200:900,y:FL(f)});(e?[470,630]:[630,470]).forEach((x,i)=>PATH.push({t:kinds[f*2+i],x,y:FL(f)}));PATH.push({t:'room',n:f*2+1,x:e?900:200,y:FL(f)});if(f<3)PATH.push({t:lad[f],x:e?1010:90,y:FL(f)+100})}
+
+const ROOMS=[
+ {n:'진실의 방',p:'바',pg:'240~241쪽',art:'<path d="M20 74q25-14 50 0 25-14 50 0V24q-25-14-50 0-25-14-50 0z" fill="#fff"/><path d="M70 24v50" stroke="#c9b98f" stroke-width="4"/><path d="M30 34q15-7 30 0M30 46q15-7 30 0M80 34q15-7 30 0M80 46q15-7 30 0" stroke="#12303a" stroke-width="3" fill="none"/>'},
+ {n:'환경 연표실',p:'내',pg:'242~243쪽',art:'<path d="M14 80V50l22-12v12l22-12v12l22-12v42z" fill="#d9e2e6"/><path d="M84 80l5-62h14l5 62z" fill="#b94a2c"/><path d="M96 14q8-16 22-8 14-4 14 10-6 10-18 5-10 4-18-7z" fill="#eef3f5"/><path d="M22 60h10v10H22zM44 60h10v10H44zM64 60h10v10H64z" fill="#12303a"/>'},
+ {n:'세계화 교역실',p:'리',pg:'244쪽',art:'<circle cx="70" cy="46" r="34" fill="#4db1d8"/><path d="M46 24q14-10 26 0-2 12-14 12-6 10-14 4zM76 48q16-6 24 4-4 18-18 22-8-10-6-26z" fill="#7cc576"/><path d="M12 58q58 34 116-24" stroke="#ffd35c" stroke-width="5" fill="none"/><path d="M118 28l14 2-8 12z" fill="#ffd35c"/>'},
+ {n:'빛과 그림자',p:'꿀',pg:'245쪽',art:'<circle cx="70" cy="46" r="34" fill="#ffd35c"/><path d="M70 12a34 34 0 0 1 0 68z" fill="#24414d"/><path d="M28 46H14M40 18L30 8M40 74L30 84" stroke="#ffd35c" stroke-width="6" stroke-linecap="round"/>'},
+ {n:'다섯 과제 방',p:'우',pg:'246~249쪽',art:'<g fill="#fff"><path d="M6 80V30h20v50zM33 80V20h20v60zM60 80V10h20v70zM87 80V20h20v60zM114 80V30h20v50z"/></g><g fill="#ff8a47"><circle cx="21" cy="56" r="3"/><circle cx="48" cy="52" r="3"/><circle cx="75" cy="48" r="3"/><circle cx="102" cy="52" r="3"/><circle cx="129" cy="56" r="3"/></g>'},
+ {n:'어둠의 취재실',p:'가',pg:'250~251쪽',art:'<path d="M20 38h44l22-14v44L64 54H20z" fill="#ffd35c"/><path d="M88 26l44-16v72L88 66z" fill="#fff6c9" opacity=".7"/><path d="M20 38h44v6H20z" fill="#fff" opacity=".6"/>'},
+ {n:'가짜 뉴스 판별실',p:'일',pg:'242~253쪽',art:'<rect x="40" y="6" width="60" height="78" rx="9" fill="#12303a"/><rect x="46" y="14" width="48" height="60" fill="#fff"/><path d="M70 22l19 34H51z" fill="#e2512a"/><path d="M70 33v11M70 49v2" stroke="#fff" stroke-width="5"/>'},
+ {n:'마지막 문',p:'',pg:'246~249쪽',art:'<path d="M30 86V34q40-40 80 0v52z" fill="#ffd35c"/><path d="M38 86V38q32-32 64 0v48z" fill="#b94a2c"/><path d="M70 22v64" stroke="#ffd35c" stroke-width="4"/><circle cx="62" cy="56" r="4" fill="#ffd35c"/><circle cx="78" cy="56" r="4" fill="#ffd35c"/>'}];
+const LAST=7,WALL=['#7d6fa8','#5c9a6f','#3d7fa6','#a88a3a','#b0643c','#47556f','#a34d5e','#2f8f8a'];
+
+/* OX: [문장, 정답, 풀이, 쪽] */
+const OX=[['투투 대주교는 "용서란 지난 일을 잊는 것"이라고 말했다.','X','용서는 잊으라는 뜻이 아니며, 기억이 중요하다고 했어요.',241],['『성장의 한계』를 펴낸 것은 로마 클럽이다.','O','1972년에 펴내 자원이 바닥날 위험을 경고했어요.',242],['미나마타병은 스웨덴에서 처음 나타난 공해병이다.','X','일본 미나마타 지역의 병이에요. 환자들이 스웨덴 회의에 참가했어요.',242],['그린피스는 핵 실험을 막으려는 환경 운동 단체로 출발했다.','O','1970년대 반핵 운동 속에서 탄생했어요.',243],['신자유주의는 정부의 역할과 규제를 더 늘리자는 정책이다.','X','시장 개방과 규제 완화를 강조하고 정부 역할은 줄였어요.',244],['지속가능한 사회는 미래 세대의 자원까지 생각하는 사회이다.','O','미래의 자원을 낭비하지 않으면서 현재의 필요도 채워요.',246],["'미래를 위한 금요일' 운동은 스웨덴에서 시작됐다.",'O','그레타 툰베리가 시작한 기후 운동이에요.',249],['탐사 보도를 할 때는 사실과 의견을 구분할 필요가 없다.','X','사실과 의견, 주장과 근거를 구분하고 출처를 확인해야 해요.',250]];
+const CO=[()=>`말없이 눈빛만으로 1부터 ${S.names.length}까지 한 사람씩 숫자를 외쳐요. 두 사람이 겹치면 처음부터! 세 번 안에 성공하면 전지 1개.`,()=>'모둠원이 돌아가며 "세계화" 하면 떠오르는 낱말을 하나씩 말해요. 겹치지 않고 두 바퀴를 돌면 전지 1개.'];
+const HINT=[
+ ['7글자 낱말부터 찾아요. 241쪽 첫 문단 괄호 안에 있어요.','답은 만델라, 원주민, 아파르트헤이트, 투투, 군부예요.'],
+ ['242~243쪽에서 각 사건 옆의 연도를 찾아 적어 보세요.','가장 먼저는 『침묵의 봄』(1962), 가장 나중은 파리 협정(2015)이에요.'],
+ ['한 사람이 한 칸씩 위치를 맡아 기억하면 쉬워요.','영어 약자 WTO의 짝은 "무역 분쟁", EU의 짝은 "공동 화폐"가 들어간 카드예요.'],
+ ['245쪽 "02 긍정적 변화"와 "03 부정적 변화"를 나란히 읽어 보세요.','빛이 4장, 그림자가 4장이에요.'],
+ ['"무엇에 관한 말인가"보다 교과서 몇 번째 과제에 나오는지 찾아요.','식량 불안은 1번 과제, 스마트폰 광물은 4번 과제에 나와요.'],
+ ['진짜 조각은 251쪽 방송 대본에 나오는 네 가지예요.','맥마흔 선언(1915)이 가장 먼저, 평화 협정(1993)이 가장 나중이에요.'],
+ ['"어느 나라도", "에만"처럼 딱 잘라 말하는 문장을 의심해 보세요.','백신, 마스크, 파리 협정, 체르노빌 카드에 가짜가 있어요.'],
+ ['앞의 세 글자는 "우리가"예요.','마지막 두 글자는 "내일"이에요.']];
+const ANS=['남는 글자는 과, 거, 사예요.','침묵의 봄 → 인간 환경 회의 → 체르노빌 → 리우 회의 → 교토 의정서 → 파리 협정','이 방은 카드 자리가 매번 달라요. 대신 바로 통과할 수 있어요.','빛: 싼값, 넓은 시장, 문화 이해, 세계 시민. 나머지는 그림자예요.','자물쇠는 31542예요.','맥마흔 7, 벨푸어 3, 건국 8, 평화 협정 5. 자물쇠는 7385예요.','가짜는 아프리카 백신, 마스크, 파리 협정, 체르노빌 카드예요.','우리가 바꿀 내일'];
+
+/* 상태 */
+const fresh=()=>({v:1,el:0,ph:'setup',team:'',names:[1,2,3,4,5].map(i=>'대원 '+i),pos:0,turn:0,can:8,done:[],h:{},d:3,qi:0,mi:0,r:{},ev:null,fin:null,miss:0});
+let S=fresh(),busy=false;const KEY='earth-archive-1',N=()=>S.names.length;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const drawBoard=()=>{
+ let o='<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#072a35"/><stop offset="1" stop-color="#1c7285"/></linearGradient><linearGradient id="gl" x2="1" y2="1"><stop stop-color="#6cc9e8"/><stop offset="1" stop-color="#1d6d9a"/></linearGradient></defs><rect width="1100" height="850" fill="url(#sk)"/>';
+ for(let i=0;i<50;i++)o+=`<circle cx="${(i*137)%1100}" cy="${(i*53)%150}" r="${1+i%3*.7}" fill="#fff" opacity=".7"/>`;
+ o+='<circle cx="550" cy="142" r="128" fill="url(#gl)"/><path d="M462 60q38-34 84-30 4 22-22 30-10 26-34 24-14 22-36 14-10-20 8-38zM580 40q44 4 70 40-8 20-34 14-22 14-38-4-14-28 2-50zM440 130q34-6 52 18-2 24-30 24-18-6-22-42z" fill="#7cc576"/><path d="M640 52a128 128 0 0 1-40 208q60-90 40-208z" fill="#0b3b57" opacity=".4"/>';
+ o+='<path d="M0 806h1100v44H0z" fill="#07303a"/><path d="M28 160h1044l-24-34H52z" fill="#e9dcc0"/><path d="M28 160h1044v-9H28z" fill="#b9a67c"/><rect x="40" y="160" width="1020" height="636" fill="#234f5b"/><rect x="390" y="122" width="320" height="42" rx="6" fill="#08343f"/><text x="550" y="153" text-anchor="middle" font-family="Do Hyeon" font-size="30" fill="#ffd35c">지구 기록 보관소</text>';
+ for(let f=0;f<4;f++){const y=FL(f)-122;o+=`<rect x="352" y="${y}" width="396" height="130" fill="#e4d3ae"/><path d="M352 ${y+88}h396v42H352z" fill="#c9b385"/>`;
+  for(let k=0;k<13;k++){const h=36+(k*7+f*5)%16;o+=`<rect x="${364+k*29}" y="${y+68-h}" width="25" height="${h}" rx="2" fill="${['#b94a2c','#1f6f80','#d99a2b','#5d7f4e','#7a5c93'][(k+f)%5]}"/><rect x="${369+k*29}" y="${y+76-h}" width="15" height="9" fill="#fff" opacity=".85"/>`}
+  o+=`<rect x="352" y="${y+68}" width="396" height="9" fill="#8b6b3d"/>`}
+ ROOMS.forEach((r,n)=>{const f=n>>1,L=(n%2==0)==(f%2==0),x=L?52:758,y=FL(f)-122,on=S.done.includes(n),ld=[2,4,6].includes(n),lx=x+(ld&&L?70:6);
+  o+=`<rect x="${x}" y="${y}" width="290" height="130" fill="${WALL[n]}"/><path d="M${x} ${y+92}h290v38H${x}z" fill="#0002"/><g transform="translate(${x+75} ${y+38}) scale(.98)">${r.art}</g>`;
+  if(!on)o+=`<rect x="${x}" y="${y}" width="290" height="130" fill="#06222c" opacity=".45"/>`;
+  const t=`${n+1}. ${r.n}`,w=t.length*17+22;o+=`<rect x="${lx}" y="${y+5}" width="${w}" height="31" rx="8" fill="${on?'#ffd35c':'#fbf4e4'}"/><text x="${lx+w/2}" y="${y+28}" text-anchor="middle" font-family="Do Hyeon,'Noto Sans KR'" font-size="23" fill="#12303a">${t}</text>`;
+  if(on&&r.p){const px=x+(ld&&!L?8:246);o+=`<rect x="${px}" y="${y+44}" width="36" height="38" rx="7" fill="#ff8a47"/><text x="${px+18}" y="${y+73}" text-anchor="middle" font-family="Do Hyeon" font-size="28" fill="#12303a">${r.p}</text>`}});
+ for(let f=0;f<3;f++){const x=f%2?90:1010,y=FL(f);for(const s of[-15,15])o+=`<path d="M${x+s} ${y+10}v150" stroke="#fbf4e4" stroke-width="6"/>`;for(let k=0;k<7;k++)o+=`<path d="M${x-15} ${y+26+k*20}h30" stroke="#fbf4e4" stroke-width="5"/>`}
+ for(let f=0;f<4;f++)o+=`<rect x="40" y="${FL(f)+8}" width="1020" height="14" fill="#e9dcc0"/><rect x="40" y="${FL(f)+17}" width="1020" height="5" fill="#b9a67c"/>`;
+ PATH.forEach(p=>{const k=KN[p.t];if(k)o+=`<ellipse cx="${p.x}" cy="${p.y-4}" rx="42" ry="18" fill="${k[1]}" stroke="#fff" stroke-width="4"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-family="Do Hyeon,'Noto Sans KR'" font-size="23" fill="#12303a">${k[0]}</text>`});
+ const p=PATH[S.pos],ox=[0,-24,24,-42,42,8];
+ o+=`<g id="pawns" style="transform:translate(${p.x}px,${p.y-2}px)">${S.names.map((_,i)=>[i,ox[i],i==0?6:i<3?1:-6]).reverse().map(([i,x,y])=>person(i,x,y,.95)).join('')}</g>`;$('board').innerHTML=o};
+const drawCan=()=>{$('can').innerHTML=`<i></i>전지 ${S.can}개`};
+const die=n=>`<svg id="die" viewBox="0 0 100 100" role="img" aria-label="주사위 ${n}">${{1:[[50,50]],2:[[28,28],[72,72]],3:[[25,25],[50,50],[75,75]]}[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#b8391a"/>`).join('')}</svg>`;
+const who=all=>`<div class="who" style="--n:${N()}">${S.names.map((n,i)=>`<div class="jua${all||i==S.turn?' on':''}">${face(i)}${esc(n)}</div>`).join('')}</div>`;
+
+const TASK=['분쟁의 중단과 평화 실현','경제적 불평등의 해소','민주주의의 확대','과학 기술의 올바른 활용','기후 위기의 극복'];
+const side=()=>{const e=$('side'),me=S.names[S.turn];
+ if(S.ph=='setup'){e.innerHTML=`<div class="card"><h2>기록이 사라지고 있다!</h2><p>2100년, 지구 기록 보관소의 문이 잠기고 오늘날 세계의 기록이 흐려지고 있어요. <b>교과서 240~253쪽</b>을 단서로 30분 안에 자물쇠 8개를 열어 기록을 되살려 주세요.</p>
+ <label style="display:block;margin-top:12px;font-weight:700;font-size:15px" for="tm0">모둠 이름<input id="tm0" maxlength="10" placeholder="예: 3모둠" value="${esc(S.team)}"></label>
+ <div class="row" style="margin-top:12px"><b>인원</b>${[4,5,6].map(k=>`<button class="${N()==k?'':'b2'}" data-n="${k}" aria-pressed="${N()==k}">${k}명</button>`).join('')}</div>
+ <div class="names">${S.names.map((n,i)=>`<label for="nm${i}" style="color:${COL[i]}">${i+1}번 대원<input id="nm${i}" maxlength="6" value="${esc(n)}"></label>`).join('')}</div><button id="go" style="width:100%;font-size:27px">탈출 시작</button></div>
+ <div class="card"><h3 style="font-size:23px;margin:0 0 6px">놀이 방법</h3><ul style="padding-left:20px;margin:0"><li>번호 순서대로 주사위를 굴리고, 모둠이 함께 움직여요.</li><li>방에 닿으면 멈춰요. 적힌 쪽수의 교과서를 펴고 함께 풀어요.</li><li>힌트를 보거나 틀리면 전지가 하나 닳아요.</li></ul></div>`;
+  $('tm0').oninput=v=>{S.team=v.target.value.trim();save()};
+  e.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const k=+b.dataset.n;while(N()<k)S.names.push('대원 '+(N()+1));S.names.length=k;render()});
+  S.names.forEach((_,i)=>$('nm'+i).oninput=v=>{S.names[i]=v.target.value.trim()||'대원 '+(i+1);save()});$('go').onclick=()=>{S.ph='board';render()};return}
+ if(S.ph=='end'){const s=Math.round(S.el/1000),ok=s<=1800;e.innerHTML=`<div class="card" style="text-align:center"><h2>${esc(S.team||'우리 모둠')} 탈출 성공!</h2><p class="jua" style="font-size:44px;color:var(--red);line-height:1.2">${s/60|0}분 ${s%60}초</p><p>남은 전지 ${S.can}개, 틀린 횟수 ${S.miss}번${ok?', 30분 안에 탈출!':''}</p><div style="margin:14px 0">${who(1)}</div><div style="background:#ffe3c9;border-radius:12px;padding:14px;text-align:left"><p class="jua" style="font-size:23px">우리 모둠의 선택: ${TASK[S.fin.k]}</p><p style="margin-top:6px"><b>이렇게 발표해요</b><br>"우리 모둠은 <b>${TASK[S.fin.k]}</b>${jo(TASK[S.fin.k],'을','를').slice(-1)} 골랐습니다. 왜냐하면 ... 때문입니다. 그래서 우리는 ...부터 하겠습니다."</p></div></div>`;return}
+ if(S.ph=='event'){const v=S.ev,q=OX[v.i%OX.length];let h;
+  if(v.t=='c')h='<h2>전지를 찾았다!</h2><p>전지 하나를 얻었어요.</p><div class="row" style="margin-top:14px"><button id="ok">챙기기</button></div>';
+  if(v.t=='s')h=`<h2>정전이다!</h2><p>10초 동안 모두 말없이, 방금 푼 방에서 배운 것 한 가지를 떠올려요. 불이 켜지면 ${esc(jo(me,'이','가'))} 짧게 말해요. 막히면 다른 대원이 도와줘도 돼요.</p><p id="cnt" class="jua" style="font-size:44px;text-align:center;min-height:68px"></p><div id="hp" hidden style="background:#ffe3c9;border-radius:12px;padding:12px 14px;margin-bottom:14px"><p class="jua" style="font-size:21px">괜찮아요! 다 함께 소리 내어 읽어요.</p><p style="margin-top:4px">${DONE[S.done[S.done.length-1]]}</p></div><div class="row"><button id="tm">10초 시작</button><button id="up" hidden>말했다! 전지 +1</button><button id="no" class="b2" hidden>생각이 안 나요</button><button id="ok" hidden>함께 읽었다! 계속</button></div><p style="margin-top:10px;font-size:15px">말하지 못해도 전지는 줄지 않아요.</p>`;
+  if(v.t=='m')h=`<h2>협동 미션</h2><p style="font-size:19px">${CO[v.i%CO.length]()}</p><div class="row" style="margin-top:14px"><button id="up">성공</button><button id="ok" class="b2">아쉽다</button></div><p style="margin-top:10px;font-size:15px">실패해도 전지는 줄지 않아요.</p>`;
+  if(v.t=='q')h=`<h2>OX 퀴즈</h2><p style="font-size:20px">${q[0]}</p><p style="margin-top:6px">${esc(jo(me,'이','가'))} 답을 골라요. 교과서 ${q[3]}쪽을 봐도 돼요. 맞히면 전지 1개!</p><p id="qa" role="status" style="min-height:56px;margin-top:8px;font-weight:700;color:var(--red)"></p><div class="row"><button data-o="O" style="font-size:34px;flex:1">O</button><button data-o="X" style="font-size:34px;flex:1">X</button><button id="ok" hidden>계속</button></div>`;
+  e.innerHTML=`<div class="card">${h}</div><div class="card">${who()}</div>`;
+  const end=d=>{S.can+=d;S.ph='board';S.ev=null;S.turn=(S.turn+1)%N();render()};let g=v.t=='c'?1:0;
+  if($('ok'))$('ok').onclick=()=>end(g);if($('up'))$('up').onclick=()=>end(1);
+  e.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{g=b.dataset.o==q[1]?1:0;$('qa').textContent=(g?'정답! ':'아쉬워요. 답은 '+q[1]+'. ')+q[2];e.querySelectorAll('[data-o]').forEach(x=>x.hidden=true);$('ok').hidden=false});
+  if($('tm'))$('tm').onclick=async()=>{$('tm').disabled=true;for(let i=10;i>=0;i--){if(!$('cnt'))return;$('cnt').textContent=i||'불이 켜졌다!';if(i)await wait(1000)}$('tm').hidden=true;$('up').hidden=$('no').hidden=false};if($('no'))$('no').onclick=()=>{$('up').hidden=$('no').hidden=true;$('hp').hidden=$('ok').hidden=false};return}
+ e.innerHTML=`<div class="card"><h2>${esc(me)} 차례</h2>${who()}<div class="row" style="margin-top:16px">${die(S.d)}<button id="roll" style="flex:1;font-size:27px;min-height:70px">주사위 굴리기</button></div></div><div class="card"><p style="font-weight:700;margin-bottom:6px">되살린 기록 조각</p><div id="tiles">${ROOMS.slice(0,LAST).map((r,i)=>S.done.includes(i)?`<span>${r.p}</span>`:'<span class="no"></span>').join('')}</div></div>`;$('roll').onclick=roll};
+const roll=async()=>{if(busy)return;busy=true;$('roll').disabled=true;for(let i=0;i<5;i++){S.d=1+Math.random()*3|0;$('die').outerHTML=die(S.d);await wait(80)}
+ for(let i=0;i<S.d;i++){S.pos++;const p=PATH[S.pos];$('pawns').style.transform=`translate(${p.x}px,${p.y-2}px)`;await wait(310);if(p.t=='room')break}
+ await wait(150);busy=false;if(S.ph!='board')return;const p=PATH[S.pos];if(p.t=='room'){S.ph='room';S.r={}}else{S.ph='event';S.ev={t:p.t,i:p.t=='q'?S.qi++:p.t=='m'?S.mi++:0}}render()};
+/* 방 공통 */
+const cur=()=>PATH[S.pos].n,say=t=>{if($('msg'))$('msg').textContent=t};
+const ov=h=>{$('ov').innerHTML=`<div class="card">${h}</div>`;$('ov').hidden=false;$('ov').querySelector('button').focus()},ovx=()=>{$('ov').hidden=true;$('ov').innerHTML=''};
+const need=()=>{if(S.can>0||S.ph!='room')return;ov('<p class="big">전지가 다 닳았어요!</p><p>모두 손을 포개고 "하나, 둘, 셋, 다시!"를 외치면 비상 전지 3개가 켜져요.</p><button id="ovk">외쳤다!</button>');$('ovk').onclick=()=>{S.can=3;drawCan();save();ovx()}};
+const lose=t=>{S.can=Math.max(0,S.can-1);S.miss++;drawCan();save();say((t||'아니에요. 교과서를 다시 확인해요.')+' 전지가 하나 닳았어요.');need()};
+const win=()=>{const n=cur();if(S.done.includes(n))return;S.done.push(n);S.r={};chime();if(n==LAST){S.ph='end';render();scrollTo(0,0);return}
+ S.ph='board';S.turn=(S.turn+1)%N();render();ov(`<p class="big">자물쇠가 열렸다!</p><p style="text-align:left">${DONE[n]}</p><p class="jua" style="font-size:60px;line-height:1.2;background:var(--acc);border-radius:14px;padding:4px 24px">${ROOMS[n].p}</p><p>기록 조각을 얻었어요. 마지막 문에서 쓰여요.</p><button id="ovk">다음으로</button>`);$('ovk').onclick=()=>{ovx();scrollTo(0,0)}};
+const DONE=['<b>과거사 정리</b>는 폭력과 억압의 진실을 밝히고 공동체를 회복하려는 노력이에요. 잊는 것이 아니라 기억하는 일이지요.','『침묵의 봄』에서 파리 협정까지, 환경 문제는 한 나라가 아니라 <b>온 세계가 함께 풀 문제</b>가 되어 왔어요.','<b>세계화</b>는 사람, 자본, 물자, 정보가 자유롭게 이동하며 세계가 긴밀하게 연결된 현상이에요.','세계화는 풍요를 주었지만 <b>모두에게 공평하지는 않았어요.</b> 그래서 빛과 그림자를 함께 봐야 해요.','다섯 과제는 서로 얽혀 있어요. 전쟁이 식량 문제를, 기술이 환경 문제를 낳기도 해요.','영국이 맺은 <b>서로 모순된 두 약속</b>이 팔레스타인-이스라엘 분쟁의 근본적인 원인이 됐어요.','코로나19는 백신 불평등, 자유와 방역의 충돌, 혐오 범죄라는 과제를 남겼어요. <b>출처 확인</b>을 잊지 마세요!'];
+const lock=(L,ans)=>{S.r.k??=L.map(()=>0);$('lk').innerHTML=`<div class="lock">${L.map((c,i)=>`<div><span>${c}</span><button data-i="${i}" data-d="1" aria-label="${c} 숫자 올리기">▲</button><b id="k${i}">${S.r.k[i]}</b><button data-i="${i}" data-d="9" aria-label="${c} 숫자 내리기">▼</button></div>`).join('')}</div><div class="row mid" style="margin-top:14px"><button id="open">자물쇠 열기</button></div>`;
+ $('lk').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.r.k[i]=(S.r.k[i]+ +b.dataset.d)%10;$('k'+i).textContent=S.r.k[i];say('');save()});$('open').onclick=()=>S.r.k.join('')==ans?win():lose()};
+/* 카드 상태를 눌러 바꾸는 방(빛/그림자, 진짜/가짜) */
+const toggles=(b,L,lab,cls,ok,bad)=>{const M=S.r.m??=L.map(()=>0);b.innerHTML=`<div class="tog">${L.map((_,i)=>`<button data-i="${i}"></button>`).join('')}</div><div class="row mid"><button id="open">판정하기</button></div>`;
+ const d=()=>b.querySelectorAll('[data-i]').forEach((e,i)=>{e.className=cls[M[i]];e.innerHTML=`<span>${L[i][0]}</span><em>${lab[M[i]]}</em>`});d();
+ b.querySelectorAll('[data-i]').forEach((e,i)=>e.onclick=()=>{M[i]=(M[i]+1)%lab.length;say('');d();save()});$('open').onclick=()=>{const m=ok(M);if(m)return say(m);const c=L.filter((x,i)=>x[1]==M[i]).length;c==L.length?win():lose(bad(c))}};
+const PLAY=[
+ {t:'설명에 맞는 낱말을 교과서에서 찾아, 표에서 그 글자를 눌러 지워요. 5개를 모두 지우고 <b>남은 세 글자</b>를 넣으면 이 문장이 완성돼요. "○○○ 정리란 진실을 밝히고 공동체를 회복하려는 노력이다."',lead:n=>`${jo(n,'이','가')} 설명을 읽고, 나머지는 한 문제씩 맡아 교과서에서 찾아요.`,
+ f(b){const G=[...'트만거주아군투과르원사델이헤민라트부파투'],X=S.r.x??=[],Q=[['1994년 대통령이 되어 흑인 차별 정책을 폐지한 사람. 넬슨',3],['남아프리카 공화국에서 흑인과 백인을 분리하고 차별하던 정책',7],['남아공 진실 화해 위원회 위원장을 맡은 대주교',2],['미국과 캐나다의 위원회가 조사한 인권 침해의 피해자',3],['과테말라에서 원주민 마을을 파괴한 독재 세력',2]];
+  b.innerHTML=`<div class="two"><ul class="clues">${Q.map(([q,n])=>`<li>${q} <b style="color:var(--red);white-space:nowrap">${'○'.repeat(n)}</b></li>`).join('')}</ul><div class="g5">${G.map((g,i)=>`<button data-i="${i}" class="${X.includes(i)?'x':''}">${g}</button>`).join('')}</div></div><div class="row mid"><button id="open">남은 글자로 열기</button></div>`;
+  b.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{const i=+e.dataset.i,a=X.indexOf(i);a<0?X.push(i):X.splice(a,1);e.classList.toggle('x');say('');save()});
+  $('open').onclick=()=>{const l=G.length-X.length;if(l!=3)return say(`지금 ${l}글자가 남았어요. 세 글자만 남겨요.`);G.filter((_,i)=>!X.includes(i)).sort().join('')==[...'과거사'].sort().join('')?win():lose()}}},
+ {t:'환경을 지키려는 움직임을 <b>일어난 순서대로</b> 놓아요. 연도는 교과서에 있어요. 아래 카드를 누르면 왼쪽부터 채워지고, 채워진 카드를 누르면 빠져요.',lead:n=>`한 사람이 카드 한 장씩 연도를 찾고, ${jo(n,'이','가')} 순서를 정리해요.`,
+ f(b){const T={a:['『침묵의 봄』 출간','농업용 살충제의 위험을 알림'],b:['인간 환경 회의','스톡홀름에서 열린 국제 연합 회의'],c:['체르노빌 사고','원자력 발전소에서 방사능 유출'],d:['리우 회의','지속가능한 발전을 새 이념으로 채택'],e:['교토 의정서','기후 변화 협약을 실행하기 위한 약속'],f:['파리 협정','모든 나라가 온실가스 감축에 참여']},O=S.r.o??=[],P=[...'dafceb'];
+  b.innerHTML='<div class="tl" id="sl"></div><p class="jua" style="font-size:21px">남은 카드</p><div class="tl" id="po"></div><div class="row mid"><button id="open">이 순서로 열기</button></div>';
+  const c=k=>`<b>${T[k][0]}</b>${T[k][1]}`,d=()=>{$('sl').innerHTML=P.map((_,i)=>`<button class="slot" data-s="${i}">${O[i]?c(O[i]):i+1}</button>`).join('');$('po').innerHTML=P.filter(k=>!O.includes(k)).map(k=>`<button data-k="${k}">${c(k)}</button>`).join('')||'<p>모두 놓았어요.</p>';
+   $('sl').querySelectorAll('button').forEach(e=>e.onclick=()=>{O.splice(+e.dataset.s,1);d()});$('po').querySelectorAll('button').forEach(e=>e.onclick=()=>{O.push(e.dataset.k);say('');d()});save()};d();
+  $('open').onclick=()=>O.length<6?say('여섯 장을 모두 놓아 주세요.'):O.join('')=='abcdef'?win():lose()}},
+ {t:'카드를 두 장씩 뒤집어 <b>낱말과 뜻</b>의 짝을 맞춰요. 여섯 쌍을 모두 찾으면 열려요. 짝이 아니어도 전지는 닳지 않아요.',lead:n=>`${n}부터 한 번씩 돌아가며 뒤집어요. 다른 대원은 교과서에서 뜻을 확인하고 위치를 기억해요.`,
+ f(b){const P=[['신자유주의','시장 개방과 규제 완화를 강조하는 경제 정책'],['민영화','국가가 운영하던 기업을 민간인이 경영하게 함'],['다국적 기업','세계를 무대로 활동하는 기업'],['세계 무역 기구 (WTO)','국제 무역에서 일어나는 분쟁을 조정함'],['유럽 연합 (EU)','단일 시장을 이루고 공동 화폐를 쓰는 지역 협력체'],['세계화','사람, 자본, 물자, 정보가 자유롭게 이동하며 세계가 연결된 현상']];
+  if(!S.r.c){const c=[...Array(12).keys()];for(let i=11;i>0;i--){const j=Math.random()*(i+1)|0;[c[i],c[j]]=[c[j],c[i]]}S.r.c=c;S.r.g=[];S.r.w=0}let up=[],lk=false;
+  b.innerHTML='<p class="jua" id="tn" style="text-align:center;font-size:23px"></p><div class="mem" id="mm"></div>';
+  const d=()=>{const g=S.r.g;$('tn').textContent=`${S.names[(2+S.r.w)%N()]} 차례 (${g.length} / 6쌍)`;$('mm').innerHTML=S.r.c.map((v,i)=>{const o=g.includes(v>>1);return `<button data-i="${i}" class="${o?'ok':up.includes(i)?'up':'q'}" ${o?'disabled':''} aria-label="${o||up.includes(i)?P[v>>1][v%2]:i+1+'번 카드'}">${o||up.includes(i)?P[v>>1][v%2]:i+1}</button>`}).join('');
+   $('mm').querySelectorAll('button').forEach(e=>e.onclick=async()=>{const i=+e.dataset.i;if(lk||up.includes(i))return;up.push(i);d();if(up.length<2)return;lk=true;const[x,y]=up.map(j=>S.r.c[j]>>1);if(x==y){S.r.g.push(x);say('짝을 찾았다!');await wait(500)}else{say('짝이 아니에요. 위치를 기억하세요.');await wait(1900)}if(!$('mm'))return;up=[];S.r.w++;lk=false;d();if(S.r.g.length==6)win()});save()};d()}},
+ {t:'세계화가 가져온 변화예요. 카드를 눌러 긍정적 변화는 <b>빛</b>, 부정적 변화는 <b>그림자</b>로 나눠요.',lead:n=>`판정하기 전에 ${jo(n,'이','가')} "왜 그렇게 생각해?"라고 한 번씩 물어봐 주세요.`,
+ f(b){toggles(b,[['소비자가 원하는 물품을 싼값에 살 수 있다.',1],['세계화의 풍요가 공평하게 나뉘지 않아 빈부 격차가 커졌다.',2],['다른 나라의 문화를 이해할 기회가 늘었다.',1],['상품을 실어 나르면서 온실가스가 더 많이 나온다.',2],['느슨한 규제를 틈타 근로 조건을 어기는 공장이 생겼다.',2],['지구의 문제를 함께 풀려는 세계 시민의 역할이 강조된다.',1],['멀리서 온 식재료일수록 정보를 확인하기 어렵다.',2],['생산자가 더 넓은 시장에서 물건을 팔 수 있다.',1]],['눌러서 고르기','빛','그림자'],['','a','z'],M=>M.includes(0)?'아직 고르지 않은 카드가 있어요.':'',c=>`8장 가운데 ${c}장이 맞았어요.`)}},
+ {t:'다섯 장의 <b>비밀 카드</b>에는 오늘날 세계의 모습이 하나씩 적혀 있어요. 카드는 주인만 보고 <b>자기 말로 설명</b>해 주세요. 모둠은 교과서 246~249쪽에서 <b>몇 번째 과제에 나오는 내용인지</b> 찾아 가~마 자물쇠에 그 번호를 넣어요.',lead:n=>`카드를 그대로 읽지 말고 설명해요. 번호 정리는 ${jo(n,'이','가')} 맡아요.`,
+ f(b){const C=['일부 정치 세력이 이주민과 난민을 밀어내는 감정을 부추겨 인기를 얻는다.','밀과 연료의 가격이 크게 올라 아프리카와 중동 사람들이 먹을 것을 걱정하게 됐다.','가뭄, 홍수, 한파, 폭염이 세계 곳곳에서 나타나고 멸종하는 생물이 늘어난다.','스마트폰에 들어가는 광물을 캐느라 아프리카의 환경이 망가졌다.','전 세계 사람의 절반이 가진 재산을 모두 합쳐도 전체의 2%밖에 되지 않는다.'],K='가나다라마';
+  b.innerHTML=`<div class="pers" style="--n:5">${C.map((_,c)=>`<button data-c="${c}" style="background:${COL[c%N()]}">${face(c%N())}${K[c]} 카드<br>${esc(S.names[c%N()])}</button>`).join('')}</div><div class="two" style="align-items:start"><div class="task">${TASK.map((t,i)=>`<div><b>${i+1}</b> ${t}</div>`).join('')}</div><div id="lk"></div></div>`;
+  b.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{const c=+e.dataset.c,i=c%N();ov(`${face(i)}<p class="big">${K[c]} 카드: ${esc(S.names[i])}만 보세요!</p><p id="ct">다른 대원은 화면에서 눈을 떼요.</p><button id="ovk">카드 펼치기</button>`);$('ovk').onclick=()=>{$('ct').innerHTML=`<span class="big">${C[c]}</span>`;$('ovk').textContent='다 읽었어요';$('ovk').onclick=ovx}});lock([...K],'31542')}},
+ {t:'정전된 취재실이에요. 손전등으로 비춰 <b>팔레스타인-이스라엘 분쟁과 관련된 조각 4개</b>를 찾아 눌러요. 다른 사건을 누르면 전지가 닳아요. 네 사건을 <b>일어난 순서대로</b> 놓고, 조각의 숫자를 차례로 넣으면 열려요.',lead:n=>`손전등은 ${jo(n,'이','가')} 들고, 나머지는 교과서 251쪽에서 네 사건의 연도를 찾아요.`,
+ f(b){const P=[[745,330,'벨푸어 선언',3,1],[150,75,'맥마흔 선언',7,1],[790,80,'평화 협정 체결',5,1],[445,215,'이스라엘 건국',8,1],[450,60,'교토 의정서',1],[150,330,'체르노빌 사고',4],[660,200,'그린피스 탄생',2],[440,350,'리우 회의',9]],F=S.r.f??=[];
+  const des=[[60,190],[250,130],[560,270],[830,190],[310,280]].map(([x,y],i)=>`<rect x="${x-40}" y="${y}" width="96" height="12" fill="#7a6242"/><path d="M${x-32} ${y+12}v46M${x+48} ${y+12}v46" stroke="#7a6242" stroke-width="7"/><rect x="${x-24}" y="${y-34}" width="46" height="34" rx="4" fill="${['#c86b4a','#4f8aa0','#c9a24a'][i%3]}"/>`).join('');
+  b.innerHTML=`<div class="scene"><svg id="dark" viewBox="0 0 900 400"><defs><radialGradient id="lg" gradientUnits="userSpaceOnUse" cx="450" cy="140" r="115"><stop offset=".6" stop-color="#050d12" stop-opacity="0"/><stop offset="1" stop-color="#050d12"/></radialGradient></defs><rect width="900" height="400" fill="#47687a"/><path d="M0 250h900v150H0z" fill="#3a5564"/>${des}${P.map(([x,y,t,n],i)=>`<g data-i="${i}" ${F.includes(i)?'visibility="hidden"':''}><path d="M${x-72} ${y-30}l20 4 24-5 30 4 26-4 44 3 2 56-30 4-24-4-34 5-26-4-34 3z" fill="#fbf4e4"/><text x="${x}" y="${y-6}" text-anchor="middle" font-family="Do Hyeon,'Noto Sans KR'" font-size="20" fill="#12303a">${t}</text><text x="${x}" y="${y+21}" text-anchor="middle" font-family="Do Hyeon,'Noto Sans KR'" font-size="26" fill="#b8391a">${n}</text></g>`).join('')}<rect width="900" height="400" fill="url(#lg)" pointer-events="none"/></svg></div><div class="tray" id="ty"></div><div id="lk"></div>`;
+  const tray=()=>$('ty').innerHTML=F.length?F.map(i=>`<div>${P[i][2]}<b>${P[i][3]}</b></div>`).join(''):'<p>찾은 조각이 여기 모여요. 먼저 비춰서 읽고, 불빛 안에서 누르세요.</p>';tray();
+  const sv=$('dark'),at=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*900,(e.clientY-r.top)/r.height*400]},mv=e=>{const p=at(e);$('lg').setAttribute('cx',p[0]);$('lg').setAttribute('cy',p[1]);return p};let dn=null;
+  sv.onpointermove=mv;sv.onpointerdown=e=>{const[x,y]=at(e),g=$('lg'),far=Math.hypot(g.getAttribute('cx')-x,g.getAttribute('cy')-y)>85;mv(e);dn=far?null:[x,y]};
+  sv.onpointerup=e=>{if(!dn)return;const[x,y]=at(e);if(Math.hypot(x-dn[0],y-dn[1])<16)P.forEach((p,i)=>{if(F.includes(i)||Math.abs(p[0]-x)>70||Math.abs(p[1]-y)>32)return;if(!p[4])return lose(`"${p[2]}"${jo(p[2],'은','는').slice(p[2].length)} 이 분쟁과 관련이 없어요.`);F.push(i);sv.querySelector(`[data-i="${i}"]`).setAttribute('visibility','hidden');say(F.length==4?'네 조각을 다 찾았어요! 순서를 정해요.':'찾았다!');tray();save()});dn=null};
+  lock(['첫째','둘째','셋째','넷째'],'7385')}},
+ {t:'아홉 개의 뉴스 가운데 <b>가짜 뉴스 4개</b>가 섞여 있어요. 교과서에서 사실을 확인하고 가짜 카드를 눌러 표시해요.',lead:n=>`두 장씩 나눠 맡아 근거를 찾아요. ${jo(n,'은','는')} "몇 쪽에 있어?"라고 꼭 물어봐 주세요.`,
+ f(b){toggles(b,[['백신이 부유한 나라로 쏠려 백신 불평등이 심해졌다.',0],['아프리카의 코로나19 백신 접종률은 다른 지역보다 매우 높았다.',1],['미국 내 아시아인 혐오 범죄가 2019년보다 2020년에 73% 늘었다.',0],['마스크 의무 착용 정책에 반대한 사람은 어느 나라에도 없었다.',1],['전 세계 상위 10%가 전체 자산의 76%를 차지하고 있다.',0],['파리 협정은 선진국에만 온실가스를 줄일 의무를 지웠다.',1],['미나마타병은 수은으로 오염된 바다의 물고기를 먹어 생겼다.',0],['체르노빌 사고의 방사능 피해는 우크라이나에만 그쳤다.',1],["유럽 최대 데이터 센터에서 불이 나 은행과 정부 기관 누리집이 중단됐다.",0]],['진짜','가짜'],['','f'],M=>{const n=M.filter(v=>v).length;return n==4?'':`가짜를 4개 골라 주세요. 지금은 ${n}개예요.`},c=>`가짜 4개 가운데 ${4-(9-c)/2}개를 찾았어요.`)}},
+ {t:'',lead:n=>`${jo(n,'이','가')} 조각을 읽어 주고, 다 함께 책 제목을 외쳐 보세요.`,
+ f(b){const T=ROOMS.slice(0,LAST).map(r=>r.p),O=S.r.o??=[],tx=$('rt');
+  if(!S.r.st){tx.innerHTML='보관소의 마지막 책에서 <b>제목이 지워졌어요.</b> 모은 조각 일곱 개로 책 제목을 되살려요. 책 표지에는 이렇게 쓰여 있어요. <b>"미래는 정해져 있지 않다. 바꾸는 사람은 누구일까?"</b>';b.innerHTML='<div class="sent" id="sl"></div><div class="sent" id="po"></div><div class="row mid"><button id="open">제목 되살리기</button></div>';
+   const d=()=>{$('sl').innerHTML=T.map((_,i)=>([3,5].includes(i)?'<span class="gap"></span>':'')+`<button class="slot" data-s="${i}" aria-label="${i+1}번째 글자">${O[i]||''}</button>`).join('');$('po').innerHTML=T.map(k=>`<button data-k="${k}" ${O.includes(k)?'disabled':''}>${k}</button>`).join('');
+    $('sl').querySelectorAll('button').forEach(e=>e.onclick=()=>{O.splice(+e.dataset.s,1);d()});$('po').querySelectorAll('button').forEach(e=>e.onclick=()=>{O.push(e.dataset.k);say('');d()});save()};d();
+   $('open').onclick=()=>{if(O.length<7)return say('조각을 모두 놓아 주세요.');if(O.join('')!='우리가바꿀내일')return lose('다시 읽어 보세요.');S.r.st=1;chime();say('『우리가 바꿀 내일』! 이제 문만 열면 돼요.');$('hb').hidden=true;save();PLAY[7].f(b)};return}
+  $('hb').hidden=true;b.previousElementSibling.previousElementSibling.textContent='누를 때마다 왜 그 과제인지 한마디씩 말해요. 정답은 없어요!';
+  tx.innerHTML='문을 열 마지막 열쇠는 <b>모든 대원의 한 표</b>예요. 이 책의 첫 장에 적을, 세계가 <b>가장 먼저 풀어야 할 과제</b>에 돌아가며 투표해요.';
+  const V=S.r.vt??=[];const d=()=>{const c=TASK.map((_,i)=>V.filter(v=>v==i).length),all=V.length>=N(),m=Math.max(...c),tie=c.flatMap((x,i)=>x==m?[i]:[]);if(all&&tie.length==1)S.r.pk=tie[0];if(!all)S.r.pk=null;
+   b.innerHTML=`<p class="jua" style="text-align:center;font-size:26px">${!all?`${esc(S.names[V.length])}의 한 표! (${V.length} / ${N()})`:tie.length>1?'표가 똑같아요! 의논해서 하나를 골라요.':'우리 모둠의 선택이 정해졌어요!'}</p><div class="task">${TASK.map((t,i)=>`<button data-t="${i}" class="${all&&S.r.pk===i?'on':''}" ${all&&(tie.length==1||!tie.includes(i))?'disabled style="opacity:'+(S.r.pk===i?1:.5)+'"':''}><b>${i+1}</b><span style="flex:1">${t}</span><span class="vt">${V.map((v,k)=>v==i?`<i style="background:${COL[k]}" title="${esc(S.names[k])}">${esc(S.names[k])}</i>`:'').join('')}</span></button>`).join('')}</div><div class="row mid">${V.length?'<button id="un" class="b2">다시 투표</button>':''}${all?`<button id="open" style="font-size:25px" ${S.r.pk==null?'disabled':''}>마지막 문 열기</button>`:''}</div>`;
+   b.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{say('');all?S.r.pk=+e.dataset.t:V.push(+e.dataset.t);d()});if($('un'))$('un').onclick=()=>{V.length=0;S.r.pk=null;d()};if($('open'))$('open').onclick=()=>{S.fin={k:S.r.pk,n:c[S.r.pk]};win()};save()};d()}}];
+
+const drawRoom=()=>{const n=cur(),P=PLAY[n],r=ROOMS[n];$('room').innerHTML=`<div class="top"><div><h2>${n+1}번 방: ${r.n}<span class="pp">교과서 ${r.pg}</span></h2><p id="rt">${P.t}</p></div><button class="b2" id="hb"></button></div><p class="lead">${esc(P.lead(S.names[n%N()]))}</p><div class="hint" id="hx" hidden></div><div id="bd" style="display:grid;gap:18px"></div><p class="msg" id="msg" role="status"></p>`;
+ const hv=()=>{const h=S.h[n]||0;$('hx').hidden=!h;$('hx').innerHTML=[...HINT[n],ANS[n]].slice(0,h).map((t,i)=>`<p><b>${i==2?'정답':'힌트 '+(i+1)}</b> ${t}</p>`).join('')+(n==2&&h>2?'<button id="skip" style="margin-top:8px">통과하기</button>':'');$('hb').textContent=(h<2?'힌트':'정답')+' 보기 (전지 1개)';$('hb').hidden=h>2;if($('skip'))$('skip').onclick=win};hv();
+ $('hb').onclick=()=>{S.h[n]=(S.h[n]||0)+1;S.can=Math.max(0,S.can-1);drawCan();hv();save();need()};P.f($('bd'))};
+let ac;const chime=()=>{try{ac??=new AudioContext();[523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.18,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.35);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.36)})}catch(e){}};
+/* 30분 시계: 화면이 꺼져 있어도 수업 시간은 흐르므로 실제 시간으로 잰다 */
+let last=Date.now(),tk=0;const showT=()=>{const go=S.ph!='setup',l=Math.round(1800-S.el/1000),a=Math.abs(l);$('clk').hidden=!go;$('clk').textContent=(l<0?'연장 ':'')+(a/60|0)+':'+String(a%60).padStart(2,'0');$('clk').classList.toggle('late',l<300)};
+setInterval(()=>{const n=Date.now(),d=n-last;last=n;if(S.ph=='setup'||S.ph=='end')return;S.el+=d;showT();if(++tk%5==0)save()},1000);
+const render=()=>{showT();drawCan();const r=S.ph=='room';$('play').hidden=r;$('room').hidden=!r;if(r){drawRoom();scrollTo(0,0);need()}else{$('room').innerHTML='';drawBoard();side()}save()};
+$('again').onclick=()=>{ov('<p class="big">처음부터 다시 할까요?</p><p>지금까지 연 방과 쓴 글이 모두 지워져요.</p><div class="row mid"><button id="ovn">계속할래요</button><button class="b2" id="ovy">처음부터</button></div>');$('ovn').onclick=ovx;$('ovy').onclick=()=>{S=fresh();busy=false;ovx();render()}};
+const start=d=>{let o=d&&d.names?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&o.v==1&&Array.isArray(o.names))S={...fresh(),...o};if(S.ph=='board'&&PATH[S.pos].t=='room'&&!S.done.includes(cur())){S.ph='room';S.r={}}render()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
